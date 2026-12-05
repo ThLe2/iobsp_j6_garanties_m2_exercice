@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice d'entraînement — module 2</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;
+ -webkit-user-select:none;-moz-user-select:none;user-select:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+.consigne{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:26px 0 8px;font-size:15px}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.etiq{display:inline-block;background:var(--prune-clair);color:var(--prune-fonce);font-size:11.5px;
+ letter-spacing:.09em;text-transform:uppercase;padding:3px 10px;border-radius:11px;font-weight:700;margin-bottom:10px}
+.enonce{font-weight:700;color:var(--vert);font-size:16.5px;margin:0 0 12px}
+.scenario{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:14px 16px;margin:0 0 14px;font-size:15px}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{margin:7px 0}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--filet);
+ border-radius:8px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}
+.opts label:hover{border-color:var(--accent);background:#FDF9FC}
+.opts input{margin-top:4px;accent-color:var(--prune);flex:0 0 auto}
+.opts label.bonne{border-color:var(--ok);background:#F1F8F3}
+.opts label.mauvaise{border-color:var(--ko);background:#FBF2F2}
+.fb{margin-top:14px;padding:13px 16px;border-radius:8px;font-size:14.7px;display:none}
+.fb.on{display:block}
+.fb.j{background:#F1F8F3;border-left:4px solid var(--ok)}
+.fb.n{background:#FBF2F2;border-left:4px solid var(--ko)}
+.fb .verdict{font-weight:800;display:block;margin-bottom:5px}
+.fb.j .verdict{color:var(--ok)}.fb.n .verdict{color:var(--ko)}
+.ref{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--gris-moyen);font-style:italic}
+button{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+button.principal{background:var(--prune);color:#fff}
+button.principal:hover{background:var(--prune-fonce)}
+button.principal:disabled{background:#D9CBD5;color:#fff;cursor:not-allowed}
+button.secondaire{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--prune)}
+.barre-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.bilan{display:none;margin:28px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--filet);background:#fff}
+.bilan.on{display:block}
+.bilan .tete{padding:20px 24px;color:#fff;text-align:center}
+.bilan .tete .pct{font-family:Georgia,serif;font-size:40px;font-weight:700;line-height:1}
+.bilan .tete .lib{font-size:14px;letter-spacing:.11em;text-transform:uppercase;margin-top:6px;opacity:.92}
+.bilan .corps{padding:18px 24px;font-size:15px}
+.progression{height:7px;background:var(--filet);border-radius:4px;overflow:hidden;margin:22px 0 4px}
+.progression i{display:block;height:100%;background:var(--prune);width:0;transition:width .3s}
+.compteur{font-size:12.5px;color:var(--gris-moyen);text-align:right}
+input[type=number]{font-family:inherit;font-size:15.5px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--vert);font-weight:700;width:130px;
+ -webkit-user-select:text;-moz-user-select:text;user-select:text}
+input:focus{outline:0;border-color:var(--accent)}
+input.bon{border-color:var(--ok);background:#F1F8F3}
+input.faux{border-color:var(--ko);background:#FBF2F2}
+.ligne-reponse{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.ligne-reponse .unite{font-size:14.5px;color:var(--gris-moyen)}
+.reserve{display:flex;flex-wrap:wrap;gap:9px;padding:16px;background:#fff;border:1.5px dashed var(--accent);
+ border-radius:10px;min-height:64px;align-content:flex-start}
+.jeton{background:var(--prune-clair);border:1.5px solid var(--accent);color:var(--prune-fonce);
+ padding:8px 13px;border-radius:20px;font-size:14.3px;font-weight:700;cursor:grab;line-height:1.35}
+.jeton.actif{background:var(--prune);color:#fff;border-color:var(--prune-fonce);box-shadow:0 0 0 3px rgba(140,30,112,.18)}
+.jeton.bon{background:#EAF5EE;border-color:var(--ok);color:#1E5334}
+.jeton.faux{background:#FBF2F2;border-color:var(--ko);color:#8C2626}
+.zones{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.zone{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 14px;min-height:120px}
+.zone.survol{border-color:var(--prune);background:#FDF7FB}
+.zone h4{margin:0 0 4px;font-family:Georgia,serif;font-size:15.5px;color:var(--prune-fonce)}
+.zone .desc{font-size:12.7px;color:var(--gris-moyen);margin:0 0 10px;line-height:1.4}
+.zone .depot{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.aide{font-size:13.6px;color:var(--gris-moyen);margin-top:10px;font-style:italic}
+footer.pied{text-align:center;font-size:12.4px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:560px){h1{font-size:22px}.carte{padding:16px 15px}.wrap{padding:0 13px 44px}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Bloc 2 <span>/</span> Journée 6 — Module 2</div><h1>Exercice d'entraînement — module 2</h1><p class="sous">3 activités · l&#x27;hypothèque conventionnelle et son coût complet · non noté, rien à déposer · environ 20 min</p>
+</div></header>
+<div class="wrap">
+<div class="consigne"><b>🎯 Exercice d'entraînement.</b> Trois activités : ranger dix éléments dans le bon poste de coût, trancher huit situations dont trois calculs, vérifier six affirmations. La ligne directrice du module : <b>un acte notarié · des biens présents ou futurs · quatre postes de coût · une inscription datée</b>. Aucune note n'est conservée et rien n'est à déposer.</div>
+<div class="progression"><i id="jauge"></i></div>
+<div class="compteur" id="compteur">0 / 24 réponses</div>
+<div class="carte"><span class="etiq">Activité 1 — Chaque élément dans son poste</span><div class="scenario">Le coût complet d&#x27;une hypothèque additionne quatre postes. Rangez chaque élément dans celui auquel il appartient. Un piège : un des éléments n&#x27;appartient à aucun.</div><div class="reserve" id="reserve"><div class="jeton" draggable="true" data-id="j1">1,290 % jusqu&#x27;à 6 500 € de capital</div><div class="jeton" draggable="true" data-id="j8">3,870 % jusqu&#x27;à 6 500 € de prix</div><div class="jeton" draggable="true" data-id="j4">0,70 % du capital et des accessoires inscrits</div><div class="jeton" draggable="true" data-id="j2">0,266 % au-delà de 60 000 € de capital</div><div class="jeton" draggable="true" data-id="j7">Forfait de 250 € retenu dans les cas du module</div><div class="jeton" draggable="true" data-id="j9">Droits de mutation sur le prix d&#x27;achat</div><div class="jeton" draggable="true" data-id="j5">0,05 % de l&#x27;assiette, avec un minimum de 8 €</div><div class="jeton" draggable="true" data-id="j10">Frais de dossier de la banque</div><div class="jeton" draggable="true" data-id="j6">Frais d&#x27;état hypothécaire et de formalités</div><div class="jeton" draggable="true" data-id="j3">TVA de 20 % sur la rémunération du notaire</div></div><p class="aide">Faites glisser les étiquettes, ou touchez une étiquette puis la colonne.</p><div class="zones"><div class="zone" data-zone="emol"><h4>Émoluments du notaire</h4><p class="desc">barème des prêts, TVA comprise</p><div class="depot"></div></div><div class="zone" data-zone="taxes"><h4>Taxes</h4><p class="desc">TPF et contribution de sécurité immobilière</p><div class="depot"></div></div><div class="zone" data-zone="debours"><h4>Débours</h4><p class="desc">formalités et frais avancés</p><div class="depot"></div></div><div class="zone" data-zone="hors"><h4>Hors coût de la garantie</h4><p class="desc">à ne pas compter</p><div class="depot"></div></div></div><div class="fb" id="fbT"></div></div>
+<div class="carte"><span class="etiq">Activité 2 — Huit situations, dont trois calculs</span><div class="scenario">Calculatrice autorisée. Arrondissez au centime.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un couple achète sur plan un appartement en VEFA. Quelle garantie hypothécaire est possible ?</p><ul class="opts"><li><label id="cl0_0"><input type="radio" name="ca0" value="0"><span>L&#x27;hypothèque conventionnelle, qui peut porter sur un immeuble futur</span></label></li><li><label id="cl0_1"><input type="radio" name="ca0" value="1"><span>La garantie du prêteur de deniers</span></label></li><li><label id="cl0_2"><input type="radio" name="ca0" value="2"><span>Aucune : un bien futur ne peut pas être hypothéqué</span></label></li><li><label id="cl0_3"><input type="radio" name="ca0" value="3"><span>Uniquement une hypothèque judiciaire</span></label></li></ul><div class="fb" id="fca0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Une cliente veut garantir son prêt par une hypothèque sur une maison qu&#x27;elle possède déjà, et non sur le bien acheté. Est-ce possible ?</p><ul class="opts"><li><label id="cl1_0"><input type="radio" name="ca1" value="0"><span>Non, l&#x27;hypothèque porte toujours sur le bien financé</span></label></li><li><label id="cl1_1"><input type="radio" name="ca1" value="1"><span>Oui : l&#x27;hypothèque conventionnelle peut porter sur un autre immeuble du constituant, désigné dans l&#x27;acte</span></label></li><li><label id="cl1_2"><input type="radio" name="ca1" value="2"><span>Oui, mais seulement par une garantie du prêteur de deniers</span></label></li><li><label id="cl1_3"><input type="radio" name="ca1" value="3"><span>Non, sauf si la maison est vendue</span></label></li></ul><div class="fb" id="fca1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Calculez les émoluments hors taxes d&#x27;une hypothèque garantissant un prêt de 120 000 €.</p><ul class="opts"><li><label id="cl2_0"><input type="radio" name="ca2" value="0"><span>542,35 €</span></label></li><li><label id="cl2_1"><input type="radio" name="ca2" value="1"><span>1 029,60 €</span></label></li><li><label id="cl2_2"><input type="radio" name="ca2" value="2"><span>451,96 €</span></label></li><li><label id="cl2_3"><input type="radio" name="ca2" value="3"><span>964,20 €</span></label></li></ul><div class="fb" id="fca2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Même prêt de 120 000 €, assiette retenue de 144 000 € (hypothèse : capital + 20 %). Quel est le coût complet de la garantie, avec 250 € de débours ?</p><ul class="opts"><li><label id="cl3_0"><input type="radio" name="ca3" value="0"><span>1 821,95 €</span></label></li><li><label id="cl3_1"><input type="radio" name="ca3" value="1"><span>1 643,95 €</span></label></li><li><label id="cl3_2"><input type="radio" name="ca3" value="2"><span>1 029,60 €</span></label></li><li><label id="cl3_3"><input type="radio" name="ca3" value="3"><span>1 893,95 €</span></label></li></ul><div class="fb" id="fca3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un prêt travaux de 12 000 € est garanti par une hypothèque, assiette retenue de 14 400 €. Quelle contribution de sécurité immobilière retenez-vous ?</p><ul class="opts"><li><label id="cl4_0"><input type="radio" name="ca4" value="0"><span>8,00 €</span></label></li><li><label id="cl4_1"><input type="radio" name="ca4" value="1"><span>7,20 €</span></label></li><li><label id="cl4_2"><input type="radio" name="ca4" value="2"><span>6,00 €</span></label></li><li><label id="cl4_3"><input type="radio" name="ca4" value="3"><span>0 €</span></label></li></ul><div class="fb" id="fca4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Le notaire inscrit l&#x27;hypothèque pour un prêt dont la dernière échéance tombe en mars 2046. Quelle date extrême d&#x27;effet est au plus possible ?</p><ul class="opts"><li><label id="cl5_0"><input type="radio" name="ca5" value="0"><span>Mars 2046</span></label></li><li><label id="cl5_1"><input type="radio" name="ca5" value="1"><span>Mars 2047</span></label></li><li><label id="cl5_2"><input type="radio" name="ca5" value="2"><span>Mars 2048</span></label></li><li><label id="cl5_3"><input type="radio" name="ca5" value="3"><span>Mars 2096</span></label></li></ul><div class="fb" id="fca5"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Le client rembourse son prêt par anticipation, sans vendre son bien. Doit-il payer une mainlevée ?</p><ul class="opts"><li><label id="cl6_0"><input type="radio" name="ca6" value="0"><span>Oui, immédiatement, sous peine de pénalités</span></label></li><li><label id="cl6_1"><input type="radio" name="ca6" value="1"><span>Oui, la banque l&#x27;exige toujours</span></label></li><li><label id="cl6_2"><input type="radio" name="ca6" value="2"><span>Non, rien ne l&#x27;y oblige : l&#x27;inscription s&#x27;éteindra à sa date extrême ; une mainlevée ne sera utile que s&#x27;il veut libérer le bien avant</span></label></li><li><label id="cl6_3"><input type="radio" name="ca6" value="3"><span>Non, la radiation est faite d&#x27;office par le service de la publicité foncière</span></label></li></ul><div class="fb" id="fca6"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un collègue annonce au client : « comptez environ 1,5 % du capital pour la garantie ». Comment le reprenez-vous ?</p><ul class="opts"><li><label id="cl7_0"><input type="radio" name="ca7" value="0"><span>C&#x27;est le taux légal de la taxe de publicité foncière</span></label></li><li><label id="cl7_1"><input type="radio" name="ca7" value="1"><span>C&#x27;est le tarif imposé par l&#x27;arrêté du notariat</span></label></li><li><label id="cl7_2"><input type="radio" name="ca7" value="2"><span>Ce montant n&#x27;existe pas</span></label></li><li><label id="cl7_3"><input type="radio" name="ca7" value="3"><span>C&#x27;est un ordre de grandeur : le chiffrage se fait poste par poste sur les données du dossier</span></label></li></ul><div class="fb" id="fca7"></div></div></div>
+<div class="carte"><span class="etiq">Activité 3 — Vrai ou faux</span><div class="scenario">Six affirmations sur l&#x27;hypothèque conventionnelle.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;hypothèque conventionnelle peut être consentie par acte sous signature privée.</p><ul class="opts"><li><label id="vl0_1"><input type="radio" name="vf0" value="1"><span>Vrai</span></label></li><li><label id="vl0_0"><input type="radio" name="vf0" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;hypothèque laisse le propriétaire en possession de son bien.</p><ul class="opts"><li><label id="vl1_1"><input type="radio" name="vf1" value="1"><span>Vrai</span></label></li><li><label id="vl1_0"><input type="radio" name="vf1" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Les émoluments d&#x27;une hypothèque se calculent sur le barème de la vente.</p><ul class="opts"><li><label id="vl2_1"><input type="radio" name="vf2" value="1"><span>Vrai</span></label></li><li><label id="vl2_0"><input type="radio" name="vf2" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">La contribution de sécurité immobilière est due aussi pour la garantie du prêteur de deniers.</p><ul class="opts"><li><label id="vl3_1"><input type="radio" name="vf3" value="1"><span>Vrai</span></label></li><li><label id="vl3_0"><input type="radio" name="vf3" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Une inscription d&#x27;hypothèque non renouvelée avant sa date extrême continue de produire effet.</p><ul class="opts"><li><label id="vl4_1"><input type="radio" name="vf4" value="1"><span>Vrai</span></label></li><li><label id="vl4_0"><input type="radio" name="vf4" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">L&#x27;acte d&#x27;hypothèque doit mentionner une somme déterminée pour le capital garanti.</p><ul class="opts"><li><label id="vl5_1"><input type="radio" name="vf5" value="1"><span>Vrai</span></label></li><li><label id="vl5_0"><input type="radio" name="vf5" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv5"></div></div></div>
+ <div class="bilan" id="bilan">
+  <div class="tete" id="bilan-tete"><div class="pct" id="bilan-pct">0 %</div><div class="lib" id="bilan-lib"></div></div>
+  <div class="corps" id="bilan-corps"></div>
+ </div>
+ <div class="barre-actions">
+  <button class="principal" id="btn-valider">Vérifier mes réponses</button>
+  <button class="secondaire" id="btn-refaire">Refaire l'exercice</button>
+ </div>
+</div>
+<footer class="pied">TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+<script>
+(function(){
+  function libre(e){ var t=e.target; return t && (t.tagName==='TEXTAREA'||t.tagName==='INPUT'); }
+  ['copy','cut','contextmenu'].forEach(function(ev){
+    document.addEventListener(ev,function(e){ if(!libre(e)) e.preventDefault(); });
+  });
+  document.addEventListener('keydown',function(e){
+    if(libre(e)) return;
+    var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey) && ['c','x','a','s','p','u'].indexOf(k)>-1) e.preventDefault();
+  });
+})();
+function palier(p){
+  if(p>=90) return {lib:'Excellent', c:'#2F7A4F'};
+  if(p>=70) return {lib:'Validé', c:'#3F7A5E'};
+  if(p>=50) return {lib:'À consolider', c:'#B5852A'};
+  return {lib:'À retravailler', c:'#B23B3B'};
+}
+function afficherBilan(bon,total,texte){
+  var p = total? Math.round(bon*100/total):0, pa=palier(p);
+  document.getElementById('bilan-tete').style.background=pa.c;
+  document.getElementById('bilan-pct').textContent=p+' %';
+  document.getElementById('bilan-lib').textContent=pa.lib+' — '+bon+' / '+total;
+  document.getElementById('bilan-corps').innerHTML=texte;
+  var b=document.getElementById('bilan'); b.classList.add('on');
+  b.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+
+var JZ={"j1": "emol", "j2": "emol", "j3": "emol", "j4": "taxes", "j5": "taxes", "j6": "debours", "j7": "debours", "j8": "hors", "j9": "hors", "j10": "hors"}, JL={"j1": "1,290 % jusqu'à 6 500 € de capital", "j2": "0,266 % au-delà de 60 000 € de capital", "j3": "TVA de 20 % sur la rémunération du notaire", "j4": "0,70 % du capital et des accessoires inscrits", "j5": "0,05 % de l'assiette, avec un minimum de 8 €", "j6": "Frais d'état hypothécaire et de formalités", "j7": "Forfait de 250 € retenu dans les cas du module", "j8": "3,870 % jusqu'à 6 500 € de prix", "j9": "Droits de mutation sur le prix d'achat", "j10": "Frais de dossier de la banque"}, JE={"j1": "Première tranche du barème des prêts, appliquée au capital prêté.", "j2": "Dernière tranche du barème des prêts. C'est elle qui pèse le plus sur un prêt immobilier courant.", "j3": "La TVA porte sur les émoluments, qui rémunèrent un service. Elle ne s'applique ni à la TPF ni à la CSI.", "j4": "C'est la taxe de publicité foncière : 0,715 % avec les frais d'assiette dans nos calculs. Le prêteur de deniers en est exonéré.", "j5": "La contribution de sécurité immobilière, due pour toute inscription, y compris celle du prêteur de deniers.", "j6": "Ce sont des débours : des frais avancés par le notaire. Nos cas retiennent un forfait de 250 €.", "j7": "Valeur de démonstration pour les débours ; le montant réel figure sur le décompte du notaire.", "j8": "C'est le barème de la VENTE : il rémunère l'acte d'acquisition, pas la garantie. La confusion des deux barèmes est l'erreur la plus fréquente.", "j9": "Ce sont les « frais de notaire » de l'achat, pas ceux de la garantie.", "j10": "Ils rémunèrent l'établissement prêteur. Ils entrent dans le coût du crédit, mais pas dans le coût de la garantie hypothécaire."}, ZL={"emol": "Émoluments du notaire", "taxes": "Taxes", "debours": "Débours", "hors": "Hors coût de la garantie"}, CS=[{"c": 0, "e": "Depuis 2022, l'hypothèque conventionnelle peut porter sur des immeubles présents ou futurs. C'est la garantie hypothécaire de la VEFA, de la construction et des travaux.", "opts": ["L'hypothèque conventionnelle, qui peut porter sur un immeuble futur", "La garantie du prêteur de deniers", "Aucune : un bien futur ne peut pas être hypothéqué", "Uniquement une hypothèque judiciaire"]}, {"c": 1, "e": "L'hypothèque conventionnelle porte sur l'immeuble que le constituant désigne dans l'acte notarié, qu'il soit ou non financé par le prêt. C'est ce que la garantie du prêteur de deniers ne permet pas.", "opts": ["Non, l'hypothèque porte toujours sur le bien financé", "Oui : l'hypothèque conventionnelle peut porter sur un autre immeuble du constituant, désigné dans l'acte", "Oui, mais seulement par une garantie du prêteur de deniers", "Non, sauf si la maison est vendue"]}, {"c": 2, "e": "6 500 × 1,290 % = 83,85 · 10 500 × 0,532 % = 55,86 · 43 000 × 0,355 % = 152,65 · 60 000 × 0,266 % = 159,60. Total : 451,96 € HT, soit 542,35 € TTC.", "opts": ["542,35 €", "1 029,60 €", "451,96 €", "964,20 €"]}, {"c": 3, "e": "Émoluments 542,35 € TTC + TPF 144 000 × 0,715 % = 1 029,60 € + CSI 144 000 × 0,05 % = 72,00 € + débours 250,00 € = 1 893,95 €.", "opts": ["1 821,95 €", "1 643,95 €", "1 029,60 €", "1 893,95 €"]}, {"c": 0, "e": "14 400 × 0,05 % = 7,20 €, inférieur au minimum de perception : on retient 8 €. Ce minimum joue pour les petites inscriptions.", "opts": ["8,00 €", "7,20 €", "6,00 €", "0 €"]}, {"c": 1, "e": "Pour une dette à échéances déterminées, la date extrême d'effet est au plus postérieure d'un an à la dernière échéance, sans que l'inscription puisse dépasser cinquante ans.", "opts": ["Mars 2046", "Mars 2047", "Mars 2048", "Mars 2096"]}, {"c": 2, "e": "La mainlevée sert à libérer le bien avant la date extrême, typiquement pour une vente. Sans projet de vente, le client peut attendre que l'inscription cesse de produire effet.", "opts": ["Oui, immédiatement, sous peine de pénalités", "Oui, la banque l'exige toujours", "Non, rien ne l'y oblige : l'inscription s'éteindra à sa date extrême ; une mainlevée ne sera utile que s'il veut libérer le bien avant", "Non, la radiation est faite d'office par le service de la publicité foncière"]}, {"c": 3, "e": "Dans nos cas, le coût complet d'une hypothèque conventionnelle se situe autour de 1,4 à 1,6 % du capital. Ce repère ne remplace pas le calcul : émoluments, TPF, CSI et débours dépendent du montant inscrit et du dossier.", "opts": ["C'est le taux légal de la taxe de publicité foncière", "C'est le tarif imposé par l'arrêté du notariat", "Ce montant n'existe pas", "C'est un ordre de grandeur : le chiffrage se fait poste par poste sur les données du dossier"]}], VF=[{"r": false, "e": "Faux. Elle est consentie par acte notarié : c'est l'un des rares actes solennels du droit français.", "ref": "art. 2409 C. civ."}, {"r": true, "e": "Vrai. L'hypothèque est l'affectation d'un immeuble en garantie sans dépossession : le propriétaire continue d'habiter, de louer ou de vendre.", "ref": "art. 2385 C. civ."}, {"r": false, "e": "Faux. Ils se calculent sur le barème des prêts (1,290 / 0,532 / 0,355 / 0,266 %), appliqué au capital prêté.", "ref": "art. A. 444-143 C. com."}, {"r": true, "e": "Vrai. Seule la taxe de publicité foncière est exonérée pour le prêteur de deniers.", "ref": "CGI, art. 881 H et 881 M"}, {"r": false, "e": "Faux. Faute de renouvellement à temps, elle cesse de produire effet. Le créancier qui veut conserver son rang doit renouveler avant la date extrême.", "ref": "art. 2429 et s. C. civ."}, {"r": true, "e": "Vrai. L'hypothèque est consentie, pour le capital, à hauteur d'une somme déterminée que l'acte notarié mentionne, à peine de nullité.", "ref": "art. 2409 et s. C. civ."}];
+var NJ=Object.keys(JZ).length, valide=false, actif=null;
+var TOTAL = NJ + CS.length + VF.length;
+function placesJ(){ return document.querySelectorAll('.zone .depot .jeton').length; }
+function progresse(){
+  var n = placesJ();
+  for(var i=0;i<CS.length;i++){ if(document.querySelector('input[name="ca'+i+'"]:checked')) n++; }
+  for(var m=0;m<VF.length;m++){ if(document.querySelector('input[name="vf'+m+'"]:checked')) n++; }
+  document.getElementById('jauge').style.width = Math.round(n*100/TOTAL)+'%';
+  document.getElementById('compteur').textContent = n+' / '+TOTAL+' réponses';
+  document.getElementById('btn-valider').disabled = (n<TOTAL) || (placesJ()!==NJ) || valide;
+}
+document.querySelectorAll('input[type=radio]').forEach(function(x){ x.addEventListener('change', progresse); });
+function deselect(){ if(actif){ actif.classList.remove('actif'); actif=null; } }
+function deposer(j,c){ if(valide) return; c.appendChild(j); deselect(); progresse(); }
+var res=document.getElementById('reserve');
+document.querySelectorAll('.jeton').forEach(function(j){
+  j.addEventListener('click', function(e){
+    if(valide) return; e.stopPropagation();
+    if(actif && actif!==j){
+      var c=j.parentElement;
+      if(c.classList.contains('depot')||c.classList.contains('reserve')){ deposer(actif,c); return; }
+    }
+    if(j.parentElement.classList.contains('depot')){ deposer(j,res); return; }
+    if(actif===j){ deselect(); return; }
+    deselect(); actif=j; j.classList.add('actif');
+  });
+  j.addEventListener('dragstart', function(e){
+    if(valide){ e.preventDefault(); return; }
+    actif=j; e.dataTransfer.setData('text/plain', j.dataset.id);
+  });
+});
+document.querySelectorAll('.zone').forEach(function(z){
+  var dep=z.querySelector('.depot');
+  z.addEventListener('dragover', function(e){ if(!valide){ e.preventDefault(); z.classList.add('survol'); } });
+  z.addEventListener('dragleave', function(){ z.classList.remove('survol'); });
+  z.addEventListener('drop', function(e){ e.preventDefault(); z.classList.remove('survol'); if(actif) deposer(actif,dep); });
+  z.addEventListener('click', function(){ if(actif) deposer(actif,dep); });
+});
+res.addEventListener('dragover', function(e){ if(!valide) e.preventDefault(); });
+res.addEventListener('drop', function(e){ e.preventDefault(); if(actif) deposer(actif,res); });
+res.addEventListener('click', function(){ if(actif) deposer(actif,res); });
+document.body.addEventListener('click', deselect);
+
+document.getElementById('btn-valider').addEventListener('click', function(e){
+  e.stopPropagation();
+  if(valide) return; valide=true; deselect();
+  var bon=0, bonJ=0, li='';
+  Object.keys(JZ).forEach(function(id){
+    var j=document.querySelector('.jeton[data-id="'+id+'"]');
+    var z=j.closest('.zone'), juste = z && z.dataset.zone===JZ[id];
+    j.classList.add(juste?'bon':'faux'); j.setAttribute('draggable','false');
+    if(juste) bonJ++; else li += '<li><b>'+JL[id]+'</b> → '+ZL[JZ[id]]+'. '+JE[id]+'</li>';
+  });
+  bon += bonJ;
+  var ft=document.getElementById('fbT');
+  ft.innerHTML='<span class="verdict">'+(bonJ===NJ?'✓ Chaque élément est dans le bon poste':'✗ '+bonJ+' / '+NJ+' bien rangés')+'</span>'
+    + (li ? '<b>À corriger :</b><ul style="margin:8px 0 0;padding-left:20px">'+li+'</ul>'
+          : 'Barème des prêts, taxes, débours : le coût complet est sous contrôle — et le barème de la vente est écarté.');
+  ft.className='fb on '+(bonJ===NJ?'j':'n');
+  for(var i=0;i<CS.length;i++){
+    var ch=document.querySelector('input[name="ca'+i+'"]:checked');
+    var idx=ch?parseInt(ch.value,10):-1, juste3=(idx===CS[i].c);
+    if(juste3) bon++;
+    document.getElementById('cl'+i+'_'+CS[i].c).classList.add('bonne');
+    if(!juste3 && idx>=0) document.getElementById('cl'+i+'_'+idx).classList.add('mauvaise');
+    document.querySelectorAll('input[name="ca'+i+'"]').forEach(function(r){ r.disabled=true; });
+    var f3=document.getElementById('fca'+i);
+    var h3='<span class="verdict">'+(juste3?'✓ Exact':'✗ Inexact')+'</span>';
+    if(!juste3) h3 += '<div style="margin-bottom:6px"><b>Réponse attendue :</b> '+CS[i].opts[CS[i].c]+'</div>';
+    f3.innerHTML = h3 + CS[i].e;
+    f3.className='fb on '+(juste3?'j':'n');
+  }
+  for(var m=0;m<VF.length;m++){
+    var ch2=document.querySelector('input[name="vf'+m+'"]:checked');
+    var rep=ch2?(ch2.value==='1'):null, juste4=(rep===VF[m].r);
+    if(juste4) bon++;
+    document.getElementById('vl'+m+'_'+(VF[m].r?1:0)).classList.add('bonne');
+    if(!juste4 && ch2) document.getElementById('vl'+m+'_'+ch2.value).classList.add('mauvaise');
+    document.querySelectorAll('input[name="vf'+m+'"]').forEach(function(r){ r.disabled=true; });
+    var f4=document.getElementById('fv'+m);
+    f4.innerHTML='<span class="verdict">'+(juste4?'✓ Exact':'✗ Inexact')+'</span>'+VF[m].e
+               +'<span class="ref">'+VF[m].ref+'</span>';
+    f4.className='fb on '+(juste4?'j':'n');
+  }
+  document.getElementById('btn-valider').disabled=true;
+  document.getElementById('btn-valider').textContent='Atelier validé';
+  afficherBilan(bon, TOTAL, "Cet exercice n'est pas noté et ne laisse aucune trace : refaites-le autant de fois que nécessaire. Les quatre postes, toujours dans le même ordre : <b>émoluments + TVA · taxe de publicité foncière · contribution de sécurité immobilière · débours</b>. Quand les trois activités passent sans hésitation, enchaînez sur le <b>QCM du module 2</b>.");
+});
+progresse();
+
+document.getElementById('btn-refaire').addEventListener('click',function(){ location.reload(); });
+</script></body></html>
